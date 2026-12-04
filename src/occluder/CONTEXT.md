@@ -16,8 +16,8 @@
 <!-- routing:start -->
 ## Routing
 
-| File | Interface | API | Description |
-|------|-----------|-----|-------------|
-| [`index.ts`](index.ts) | [`index.d.ts`](index.d.ts) | — | **facade** — Public API for the occluder module — tile alpha fade when a token moves behind it |
-| [`occluder.ts`](occluder.ts) | [`occluder.d.ts`](occluder.d.ts) | `evaluateAll` | Alpha occlusion — fades tiles when a token is behind them. |
+| File | API | Description |
+|------|-----|-------------|
+| `index.ts` | — | **facade** — Public API for the occluder module — tile alpha fade when a token moves behind it |
+| `occluder.ts` | `evaluateAll` | Alpha occlusion — fades tiles when a token is behind them. |
 <!-- routing:end -->
