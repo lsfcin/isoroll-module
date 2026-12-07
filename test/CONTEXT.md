@@ -20,7 +20,7 @@
 
 | Subdirectory | Description |
 |--------------|-------------|
-| [`e2e/`](e2e/CONTEXT.md) | — |
+| [`e2e/`](e2e/CONTEXT.md) | Headless Playwright end-to-end tests against live Foundry VTT v14 (B-spec regressions and golden visual diffs). |
 | [`unit/`](unit/CONTEXT.md) | — |
 
 | File | Description |
