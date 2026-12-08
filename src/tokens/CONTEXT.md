@@ -1,19 +1,8 @@
 # src/tokens/
 > Token selection overlay (box, contour, handles, shadow) and always-visible indicators (elevation line).
 
-## Files
-
-| File | Responsibility |
-|------|---------------|
-| `token-gizmos.ts` | `TokenGizmos` — ALL selection-based content: image handles (circle/squares), volume box, image contour, elevation handle/label, test sprite, ground shadow. Hook: `controlToken` + `refreshToken`. |
-| `token-background.ts` | `TokenBackground` — always-visible indicators: elevation line + unselected label. Hook: `controlToken` + `refreshToken`. |
-| `token-elev-drag.ts` | Elevation drag logic (used by TokenGizmos). |
-
-## Routing
-
-| Subdirectory | Description |
-|--------------|-------------|
-| _(none)_ | All files at this level |
+Selection content lives in `token-gizmos.ts`; always-visible ground shadow, elevation line, and unselected label live in `token-background.ts` (hooked on `controlToken` + `refreshToken`).
+Elevated indicators must pass ground-center `testPoint` to `IsoRenderer` (`../../SPECS-decisions.md`).
 
 <!-- routing:start -->
 ## Routing

@@ -1,24 +1,10 @@
 # src/assemble/
-> TS twin of the isoroll-content scene_assemble.py / layout_parse.py / layout_massing.py pipeline.
-> PURE - no Foundry document writes, no PIXI dependency in the core plan. Rendering only, so this
-> is safe to call per-stroke from a live painter (P7) as well as from batch/offline tooling.
+> Pure TS twin of the isoroll-content scene assembler (parse, massing, painter-sorted plan) — safe per-stroke, no Foundry/PIXI writes.
 > goal: [rpg-isoroll](../../../../brain/goals/rpg-isoroll.md)
+> spec: SPECS.md
 
-## Files
-
-| File | Responsibility |
-|------|---------------|
-| `types.ts` | Pure types + DSL/kit constants: `View`, `Layout`, `Box`, `Opening`, `KitMeta`, `Placement`, `AssemblyPlan`. No logic. |
-| `layout-parse.ts` | Text-grid DSL to validated `Layout` (`parseText`, `load`, `kind`, `rotateCw`, `validate`). Twin of `layout_parse.py`. |
-| `massing.ts` | `Layout` to `Box[]` (merged floor runs, per-cell wall boxes with openings/axis; stairs skipped in v1). Twin of `layout_massing.massing(layout, merge=False)`. |
-| `assemble.ts` | `Box` to piece name (`pieceFor`) and `Layout`+`KitMeta`+`View` to pure `AssemblyPlan` (`planScene`): rotate for view, painter-sort, project, place. Twin of `scene_assemble.assemble`, minus rasterization. |
-| `index.ts` | Public facade - re-exports the above. No Foundry/PIXI surface. |
-
-## Contract
-
-- Callers rasterize `AssemblyPlan` themselves: a PIXI compositor in Foundry, a Node/pngjs compositor in tests (`test/unit/helpers/composite.ts`). `planScene` never touches pixels.
-- Semantics must match the Python pipeline exactly (rotation, painter order, piece selection, projection) - see `.craft/ts-assembler/3-arch.md` for the adversarial pins this port has to hold.
-- Kit piece sizes are trusted from `kit.json` metadata, never read from the loaded textures.
+Must match the Python pipeline (`isoroll-content`) on rotation, painter order, piece selection, and projection; trust `kit.json` sizes, never texture dimensions.
+Verify: `npm run test` (`assemble-*.test.ts`, `dsl-v2-*.test.ts`); see [SPECS.md](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

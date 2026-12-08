@@ -1,9 +1,9 @@
 # src/transform/
 > Coordinate math, stage/object counter-transforms, HUD patches — no UI, no PIXI drawing.
+> spec: SPECS.md
 
-Entry facade: [`index.ts`](index.ts) and [`coord-map.ts`](coord-map.ts) (`transformCoord` routes all conversions `fromSys → WORLD → toSys`).
-
-Coordinate systems (`WORLD`, `VIEWPORT`, `SCREEN`, `IMAGE`, `GRID`, `ISO3D`), variable naming, and PIXI/Foundry counter-transform gotchas (`setFlag`, `tokenBase`, box-fit vs baked-sprite placement, `groundFactor`): [`SPECS.md`](SPECS.md).
+Route all coordinate conversions (`fromSys → WORLD → toSys`) through `transformCoord` in `coord-map.ts`; `setFlag` does not trigger `refreshTile` (`onUpdateTileFlags` sets `refreshMesh`).
+Verify pure math: `npm run test` (`coord-map.test.ts`, `tile-sprite-anchor.test.ts`); see [SPECS.md](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

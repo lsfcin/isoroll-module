@@ -1,25 +1,9 @@
 # src/tiles/
 > Tile volume overlay (3D box + contour) and interactive gizmos (resize, elevation, image handles).
+> spec: SPECS.md
 
-## Files
-
-| File | Responsibility |
-|------|---------------|
-| `tile-overlay.ts` | `VolumeOverlay` — 3D bounding box + image contour on selected tiles. Hook: `refreshTile`. Blink guard: skips redraw when `tile.hasPreview` (server update fires on original with old position while clone still alive). |
-| `tile-gizmos.ts` | `VolumeGizmos` — all interactive handles: volume (width/height/boundH/elevation/scale/move) + image (imgOffset/imgScale/imgYScale/swapSide). Hook: `controlTile` + `refreshTile`. |
-| `tile-drag.ts` | `DragState`, `HandleType`, `handlePositions()`, `projectDrag()`, `commitDrag()`. `commitDrag` calls `setFlag` for image handles (imgOffset/imgScale/imgYScale) and `document.update` for volume handles. `startPointerDrag` called with same `commitDrag` on both move and end — see B14 in ISSUES.md. |
-
-## Key Gotchas
-
-- **`hasPreview` blink guard**: during drag-drop, Foundry fires `refreshTile` on the original tile (with old doc position) before destroying the preview clone. Guard `if (tile.hasPreview) return` in overlay/gizmo refresh to suppress this frame.
-- **`imageOffset` stored as WORLD-px / gridSize**: `startImgOffX = imgOff.x * gridSize` in `beginDrag`; stored back as `imgOffX / gridSize`. The displacement is in WORLD space relative to `baseCenterWorld`.
-- **`commitDrag` called on every `pointermove`**: undo stack accumulates one entry per drag frame (see B14). Fix would be: live PIXI preview on move, `commitDrag` on end only.
-
-## Routing
-
-| Subdirectory | Description |
-|--------------|-------------|
-| _(none)_ | All files at this level |
+Guard `if (tile.hasPreview) return` in overlay/gizmo refresh to prevent drag-drop blink; `imageOffset` is WORLD-px / `gridSize` relative to `baseCenterWorld`.
+See [SPECS.md](SPECS.md) for drag-commit details (`B14` in `ISSUES.md`).
 
 <!-- routing:start -->
 ## Routing

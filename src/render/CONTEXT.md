@@ -1,17 +1,8 @@
 # src/render/
-> Central PIXI layer registry for all isoroll overlay layers.
+> Central PIXI layer registry, `IsoRenderer` facade, depth-sorted iso sprite layer, and render lifecycle.
 
-## Files
-
-| File | Responsibility |
-|------|---------------|
-| `layer-manager.ts` | `LayerManager` — `ensureLayer(key)`, `bringToTop(key)`, `clearLayer(key)`, `declareOrder()`. All PIXI overlay containers (gizmos, overlays, walls) are registered here to control z-order. |
-
-## Routing
-
-| Subdirectory | Description |
-|--------------|-------------|
-| _(none)_ | All files at this level |
+Elevated `IsoRenderer.render()` calls must pass a ground-level `testPoint` (fog is ground-indexed), and overlay lifecycle handlers must respect `_gridConfigOpen` (`../../SPECS-decisions.md`).
+Verify pure depth/slice math: `npm run test` (`iso-tile-depth.test.ts`, `iso-tile-geom.test.ts`).
 
 <!-- routing:start -->
 ## Routing

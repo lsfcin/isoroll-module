@@ -2,11 +2,9 @@
 > Foundry VTT v14 isometric projection module — TypeScript + Vite + SCSS.
 > goal: [rpg-isoroll](../../brain/goals/rpg-isoroll.md)
 
-Foundry v14 patterns, gotchas, and coordinate math: `/foundry` skill (`core/skills/foundry.md`).
-
-- **Dev:** `npm run build` (symlinked at `/home/lucas/foundrydata-v14/Data/modules/isoroll`) · `npm run foundry` (`http://localhost:30000/game`, systemd unit; `npm run foundry:stop`) · enable per scene via Scene Config → Basics → "Enable Isoroll".
-- **Verify:** `npm run verify:fast` (lint + unit/property tests, commit-gated) · `npm run verify:full` (fast + build + headless Playwright e2e; oracle `isoroll.dumpZOrderJSON()`) · rules in [`test/CONTEXT.md`](test/CONTEXT.md).
-- **Specs & state:** projection math & `flags.isoroll.*` schema in [`SPECS.md`](SPECS.md) · gotchas in [`SPECS-practice.md`](SPECS-practice.md) · [`ROADMAP.md`](ROADMAP.md) · [`ISSUES.md`](ISSUES.md) · offline art pipeline in `../isoroll-content/`.
+Load `/foundry` (`core/skills/foundry.md`) before changing Foundry v14 code; offline art pipeline lives in `../isoroll-content/`.
+Verify: `npm run verify:fast` (commit-gated lint + unit) and `npm run verify:full` (adds Playwright e2e; oracle `isoroll.dumpZOrderJSON()`).
+See [`SPECS.md`](SPECS.md), [`SPECS-practice.md`](SPECS-practice.md), and [`SETUP.md`](SETUP.md) for math, flags, gotchas, and local dev.
 
 <!-- routing:start -->
 ## Routing

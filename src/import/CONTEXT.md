@@ -1,27 +1,9 @@
 # src/import/
 > Programmatic scene manifest import — validate, map, and create tiles/walls (module-walls-import).
+> spec: SPECS.md
 
-## Files
-
-| File | Responsibility |
-|------|---------------|
-| `manifest-types.ts` | `SceneManifest`, `ManifestTile`, `ManifestWall`, `ImportOptions`, `ImportResult` |
-| `manifest-validate.ts` | `validateManifest()` — pure structural validation, mirrors `isoroll-content/src/cli/wall_schema.py` |
-| `import-tiles.ts` | `manifestTileToData()` — pure manifest-tile → Foundry Tile creation-data mapping |
-| `import-walls.ts` | `manifestWallsToDefs()` — scene-grid-normalized manifest walls → per-tile `WallDef[]` |
-| `import-scene-manifest.ts` | `importSceneManifest()` — validate-before-write orchestrator, registered on `globalThis.isoroll` |
-
-## Coordinate Conventions
-
-Manifest wall anchors are **scene-grid-normalized** (over the full cols×rows layout), distinct
-from the module's per-tile IMAGE-normalized `WallDef` space. `import-walls.ts` bridges the two via
-`wall-coords.canvasToAnchor` — see `.craft/module-walls-import/3-arch.md` Deferred #1.
-
-## Routing
-
-| Subdirectory | Description |
-|--------------|-------------|
-| _(none)_ | All files at this level |
+Manifest wall anchors are scene-grid-normalized (`cols×rows`), NOT per-tile IMAGE-normalized (`import-walls.ts` bridges via `wall-coords.canvasToAnchor`); `importSceneManifest` validates atomically before any Foundry write.
+Verify: `npm run test` (`import-*.test.ts`, `manifest-validate.test.ts`); see [SPECS.md](SPECS.md).
 
 <!-- routing:start -->
 ## Routing
